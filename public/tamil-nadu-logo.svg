@@ -1,0 +1,7 @@
+<svg width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="55" fill="#1e3a8a" stroke="#fbbf24" stroke-width="3"/>
+  <text x="60" y="45" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#fbbf24" text-anchor="middle">TAMIL NADU</text>
+  <text x="60" y="65" font-family="Arial, sans-serif" font-size="12" fill="#fff" text-anchor="middle">GOVERNMENT</text>
+  <circle cx="60" cy="85" r="8" fill="#fbbf24"/>
+</svg>
+

@@ -1,0 +1,57 @@
+.scheme-detail-page {
+  min-height: 100vh;
+  padding: 2rem 0;
+}
+
+.back-button {
+  max-width: 1000px;
+  margin: 0 auto 2rem;
+  padding: 0 2rem;
+  background: #f3f4f6;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  color: #1e3a8a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.back-button:hover {
+  background: #e5e7eb;
+  transform: translateX(-5px);
+}
+
+.not-found {
+  text-align: center;
+  padding: 4rem 2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.not-found h2 {
+  font-size: 2rem;
+  color: #1e3a8a;
+  margin: 0 0 1rem 0;
+}
+
+.not-found p {
+  color: #6b7280;
+  font-size: 1.1rem;
+  margin: 0 0 2rem 0;
+}
+
+@media (max-width: 768px) {
+  .scheme-detail-page {
+    padding: 1rem 0;
+  }
+
+  .back-button {
+    margin: 0 1rem 1.5rem;
+    padding: 0.625rem 1.25rem;
+  }
+}
+
