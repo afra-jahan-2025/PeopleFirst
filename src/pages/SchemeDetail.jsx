@@ -1,39 +1,13 @@
-import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import SchemeDetails from '../components/SchemeDetails';
-import { getSchemeById } from '../services/api';
 import './SchemeDetail.css';
+import schemesData from '../data/schemes.json';
 
 function SchemeDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [scheme, setScheme] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchScheme = async () => {
-      try {
-        const data = await getSchemeById(parseInt(id));
-        setScheme(data);
-      } catch (error) {
-        console.error('Error fetching scheme:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchScheme();
-  }, [id]);
-
-  if (loading) {
-    return (
-      <div className="scheme-detail-page">
-        <div style={{ textAlign: 'center', padding: '4rem' }}>
-          <p>Loading scheme details...</p>
-        </div>
-      </div>
-    );
-  }
+  const scheme = schemesData.find(s => s.id === parseInt(id));
 
   if (!scheme) {
     return (

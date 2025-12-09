@@ -1,31 +1,13 @@
-import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { GraduationCap, Users, Sprout, UserCircle, Briefcase, UsersRound, FileText, ClipboardCheck, CheckCircle2, MessageCircle, ArrowRight } from 'lucide-react';
 import HomeBanner from '../components/HomeBanner';
 import SearchBar from '../components/SearchBar';
 import CategoryFilter from '../components/CategoryFilter';
 import SchemeCard from '../components/SchemeCard';
-import { getAllSchemes } from '../services/api';
 import './Home.css';
+import schemesData from '../data/schemes.json';
 
 function Home() {
-  const [schemesData, setSchemesData] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchSchemes = async () => {
-      try {
-        const data = await getAllSchemes();
-        setSchemesData(data);
-      } catch (error) {
-        console.error('Error fetching schemes:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchSchemes();
-  }, []);
-
   const featuredSchemes = schemesData.slice(0, 6);
   const categories = [
     { name: 'Students', Icon: GraduationCap, count: schemesData.filter(s => s.category === 'Students').length },
@@ -35,17 +17,6 @@ function Home() {
     { name: 'Business', Icon: Briefcase, count: schemesData.filter(s => s.category === 'Business').length },
     { name: 'General', Icon: UsersRound, count: schemesData.filter(s => s.category === 'General').length }
   ];
-
-  if (loading) {
-    return (
-      <div className="home-page">
-        <HomeBanner />
-        <div className="home-content" style={{ textAlign: 'center', padding: '4rem' }}>
-          <p>Loading schemes...</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="home-page">

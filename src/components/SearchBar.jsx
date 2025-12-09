@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
-import { getAllSchemes } from '../services/api';
 import './SearchBar.css';
+import schemesData from '../data/schemes.json';
 
 function SearchBar({ onSearch }) {
   const [searchTerm, setSearchTerm] = useState('');
@@ -11,29 +11,19 @@ function SearchBar({ onSearch }) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const fetchSuggestions = async () => {
-      if (searchTerm.trim().length > 0) {
-        try {
-          const allSchemes = await getAllSchemes();
-          const filtered = allSchemes
-            .filter(scheme =>
-              scheme.scheme_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-              scheme.category.toLowerCase().includes(searchTerm.toLowerCase())
-            )
-            .slice(0, 5);
-          setSuggestions(filtered);
-          setShowSuggestions(true);
-        } catch (error) {
-          console.error('Error fetching suggestions:', error);
-          setSuggestions([]);
-        }
-      } else {
-        setSuggestions([]);
-        setShowSuggestions(false);
-      }
-    };
-    
-    fetchSuggestions();
+    if (searchTerm.trim().length > 0) {
+      const filtered = schemesData
+        .filter(scheme =>
+          scheme.scheme_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          scheme.category.toLowerCase().includes(searchTerm.toLowerCase())
+        )
+        .slice(0, 5);
+      setSuggestions(filtered);
+      setShowSuggestions(true);
+    } else {
+      setSuggestions([]);
+      setShowSuggestions(false);
+    }
   }, [searchTerm]);
 
   const handleSearch = (e) => {
