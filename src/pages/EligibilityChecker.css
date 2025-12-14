@@ -1,7 +1,7 @@
 .eligibility-checker-page {
   min-height: 100vh;
   padding: 2rem 0;
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  background: var(--neutral-100);
 }
 
 .eligibility-header {
@@ -9,18 +9,33 @@
   padding: 2rem 2rem 1rem;
   max-width: 800px;
   margin: 0 auto;
+  animation: fadeIn 0.6s ease-out;
 }
 
 .page-title {
   font-size: 2.5rem;
-  color: #1e3a8a;
+  color: var(--neutral-900);
   margin: 0 0 1rem 0;
   font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
+
+.page-title::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-500), var(--accent-400));
+  border-radius: 2px;
 }
 
 .page-subtitle {
   font-size: 1.1rem;
-  color: #6b7280;
+  color: var(--neutral-600);
   margin: 0;
   line-height: 1.6;
 }
@@ -38,4 +53,3 @@
     font-size: 1.75rem;
   }
 }
-

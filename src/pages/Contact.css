@@ -1,7 +1,7 @@
 .contact-page {
   min-height: 100vh;
   padding: 2rem 0;
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  background: var(--neutral-100);
 }
 
 .contact-header {
@@ -9,18 +9,33 @@
   padding: 2rem 2rem 1rem;
   max-width: 1200px;
   margin: 0 auto;
+  animation: fadeIn 0.6s ease-out;
 }
 
 .page-title {
   font-size: 2.5rem;
-  color: #1e3a8a;
+  color: var(--neutral-900);
   margin: 0 0 1rem 0;
   font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
+
+.page-title::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-500), var(--accent-400));
+  border-radius: 2px;
 }
 
 .page-subtitle {
   font-size: 1.1rem;
-  color: #6b7280;
+  color: var(--neutral-600);
   margin: 0;
   line-height: 1.6;
 }
@@ -36,12 +51,13 @@
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
   margin-bottom: 4rem;
+  align-items: start;
 }
 
 .contact-info h2,
 .contact-form-section h2 {
   font-size: 1.75rem;
-  color: #1e3a8a;
+  color: var(--neutral-900);
   margin: 0 0 2rem 0;
   font-weight: 700;
 }
@@ -56,42 +72,60 @@
   display: flex;
   gap: 1.5rem;
   padding: 1.5rem;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s;
+  background: var(--white);
+  border: 1px solid var(--neutral-300);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+  align-items: flex-start;
+  border-left: 5px solid transparent;
 }
 
 .contact-method:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-5px) translateX(5px);
+  box-shadow: var(--shadow-lg);
+  border-left-color: var(--primary-500);
 }
 
 .method-icon-wrapper {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary-500) 0%,
+    var(--primary-600) 100%
+  );
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+  transition: all var(--transition-normal);
+}
+
+.contact-method:hover .method-icon-wrapper {
+  transform: scale(1.1);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.5);
 }
 
 .method-icon {
-  color: #fff;
+  color: var(--white);
+}
+
+.method-details {
+  flex: 1;
 }
 
 .method-details h3 {
   font-size: 1.1rem;
-  color: #1e3a8a;
+  color: var(--neutral-900);
   margin: 0 0 0.5rem 0;
   font-weight: 700;
 }
 
 .method-details p {
-  color: #374151;
+  color: var(--primary-700);
   margin: 0 0 0.25rem 0;
   font-weight: 600;
   font-size: 1rem;
@@ -99,14 +133,16 @@
 
 .method-hours {
   font-size: 0.85rem;
-  color: #6b7280;
+  color: var(--neutral-500);
 }
 
 .contact-form-section {
-  background: #fff;
+  background: var(--white);
   padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--neutral-300);
+  animation: fadeIn 0.6s ease-out;
 }
 
 .contact-form {
@@ -123,26 +159,37 @@
 
 .form-group label {
   font-weight: 600;
-  color: #374151;
+  color: var(--neutral-800);
   font-size: 0.95rem;
 }
 
 .form-group input,
 .form-group textarea {
   padding: 0.875rem 1rem;
-  border: 2px solid #e5e7eb;
-  border-radius: 8px;
+  border: 2px solid var(--neutral-300);
+  border-radius: 10px;
   font-size: 1rem;
-  color: #374151;
-  transition: all 0.3s;
+  color: var(--neutral-900);
+  background: var(--white);
+  transition: all var(--transition-normal);
   font-family: inherit;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #1e3a8a;
-  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+.form-group input:hover,
+.form-group textarea:hover {
+  border-color: var(--primary-400);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--neutral-500);
 }
 
 .form-group textarea {
@@ -151,34 +198,67 @@
 }
 
 .submit-button {
-  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
-  color: #fff;
+  background: linear-gradient(
+    135deg,
+    var(--primary-500) 0%,
+    var(--primary-600) 100%
+  );
+  color: var(--white);
   padding: 1rem 2rem;
   border: none;
   border-radius: 50px;
   font-size: 1.1rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.3s;
-  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+  transition: all var(--transition-normal);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left var(--transition-slow);
+}
+
+.submit-button:hover::before {
+  left: 100%;
 }
 
 .submit-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(30, 58, 138, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+  background: linear-gradient(
+    135deg,
+    var(--primary-600) 0%,
+    var(--primary-700) 100%
+  );
 }
 
 .success-message {
   padding: 1rem;
-  background: #d1fae5;
-  color: #065f46;
-  border-radius: 8px;
+  background: var(--primary-100);
+  color: var(--primary-800);
+  border: 1px solid var(--primary-300);
+  border-radius: 10px;
   text-align: center;
   font-weight: 600;
   animation: slideIn 0.3s ease-out;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
 }
 
 @keyframes slideIn {
@@ -223,5 +303,14 @@
   .contact-form-section {
     padding: 1.5rem;
   }
-}
 
+  .contact-method {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .method-details {
+    text-align: center;
+  }
+}
